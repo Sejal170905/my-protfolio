@@ -8,6 +8,8 @@ const nodemailer = require("nodemailer");
 
 const app = express();
 const PORT = process.env.PORT || 3000;
+
+app.use(express.static(path.join(__dirname, "public")));
 console.log("Email configuration:", {
   SMTP_HOST: !!process.env.SMTP_HOST,
   SMTP_PORT: !!process.env.SMTP_PORT,
